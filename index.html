@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SuperCompras" />
+  <meta name="theme-color" content="#FFEDD5" />
+  <title>App Listas de Compras</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ==================== 1. INICIAR SESIÓN ==================== -->
+    <section id="view-login" class="view active">
+      <div class="centered-top">
+        <div class="icon-badge-lg">
+          <svg viewBox="0 0 24 24" class="cart-svg"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </div>
+        <h1 class="title-center">Iniciar Sesión</h1>
+        <p class="subtitle-center">¡Prepara tu carrito y organiza tus compras!</p>
+
+        <div class="field-group">
+          <label for="txtusu">Usuario</label>
+          <input id="txtusu" type="text" autocomplete="username" maxlength="20" placeholder="Ej. admin" />
+          <small id="err-usu" class="field-error"></small>
+        </div>
+
+        <div class="field-group">
+          <label for="txtpas">Contraseña</label>
+          <input id="txtpas" type="password" inputmode="numeric" maxlength="7" placeholder="Solo números (máx. 7)" />
+          <small id="err-pas" class="field-error"></small>
+        </div>
+
+        <button id="btnent" class="btn btn-orange btn-lg">Entrar</button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MENÚ PRINCIPAL ==================== -->
+    <section id="view-menu" class="view">
+      <div class="centered-top">
+        <div class="icon-badge-lg">
+          <svg viewBox="0 0 24 24" class="cart-svg"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </div>
+        <h1 id="tvusumenu" class="title-center">¡Bienvenido!</h1>
+        <p class="subtitle-center">¿Qué deseas hacer hoy con tus compras?</p>
+
+        <div class="menu-stack">
+          <button id="btncategorias" class="btn btn-amber">Gestionar Categorías</button>
+          <button id="btnproductos" class="btn btn-teal">Gestionar Productos</button>
+          <button id="btn1" class="btn btn-green">Gestionar Listas</button>
+          <button id="btn2" class="btn btn-orange">Acceder a Listas</button>
+          <button id="btnhistorial" class="btn btn-blue">Historial de Compras Realizadas</button>
+          <button id="btn3" class="btn btn-outline">Cerrar Sesión</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. GESTIONAR CATEGORÍAS ==================== -->
+    <section id="view-categorias" class="view view-flex">
+      <div class="screen-header">
+        <div class="icon-badge-sm">
+          <svg viewBox="0 0 24 24" class="cart-svg"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </div>
+        <div>
+          <h2 class="screen-title">Gestionar Categorías</h2>
+          <p class="screen-subtitle">Crea categorías y elige un color distintivo</p>
+        </div>
+      </div>
+
+      <div class="field-group compact">
+        <input id="txtnomcat" type="text" placeholder="Nombre de la categoría (ej. Mascotas, Panadería)" />
+      </div>
+
+      <div class="color-box">
+        <div class="color-box-top">
+          <span>Elige un color:</span>
+          <span id="tvPreviewCategoria" class="cat-pill">Vista previa</span>
+        </div>
+        <div id="contenedorPaletaColores" class="palette-row"></div>
+      </div>
+
+      <button id="btnguardarcat" class="btn btn-orange btn-slim">Guardar Categoría</button>
+
+      <div id="lvcategorias" class="scroll-list white-box"></div>
+
+      <button class="btn btn-outline btn-back-menu">Volver al Menú</button>
+    </section>
+
+    <!-- ==================== 4. GESTIONAR PRODUCTOS ==================== -->
+    <section id="view-productos" class="view view-flex">
+      <div class="screen-header">
+        <div class="icon-badge-sm">
+          <svg viewBox="0 0 24 24" class="cart-svg"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </div>
+        <div>
+          <h2 class="screen-title">Mis Productos</h2>
+          <p class="screen-subtitle">Crea y clasifica tus productos</p>
+        </div>
+      </div>
+
+      <div class="field-group tight">
+        <input id="txtpro" type="text" placeholder="Nombre del producto (ej. Leche, Pan, Cloro)" />
+      </div>
+
+      <div class="field-group tight">
+        <select id="spncategoria" class="cat-select"></select>
+      </div>
+
+      <div class="field-group tight">
+        <div class="input-prefix-wrap">
+          <span class="input-prefix">$</span>
+          <input id="txtprecio" type="number" inputmode="numeric" min="0" placeholder="Precio estimado (opcional, por defecto $0)" />
+        </div>
+      </div>
+
+      <button id="btnagregar" class="btn btn-orange btn-slim">Guardar Producto</button>
+
+      <div class="search-wrap">
+        <input id="txtbuscar" type="search" placeholder="Buscar producto o categoría..." />
+      </div>
+
+      <div id="lvlista" class="scroll-list white-box"></div>
+
+      <div class="counters-box">
+        <div id="tvResumenTotal" class="counters-title">Productos por categoría (Total: 0)</div>
+        <div id="contenedorContadores" class="counters-row"></div>
+      </div>
+
+      <button class="btn btn-outline btn-back-menu">Volver al Menú</button>
+    </section>
+
+    <!-- ==================== 5. GESTIONAR LISTAS (CREAR / EDITAR) ==================== -->
+    <section id="view-nueva-lista" class="view view-flex">
+      <div class="screen-header">
+        <div class="icon-badge-sm">
+          <svg viewBox="0 0 24 24" class="cart-svg"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </div>
+        <div>
+          <h2 id="tvTituloNuevaLista" class="screen-title">Crear Nueva Lista</h2>
+          <p id="tvSubtituloNuevaLista" class="screen-subtitle">Nombra tu lista y agrega los productos</p>
+        </div>
+      </div>
+
+      <div class="field-group compact">
+        <input id="txtnomlista" type="text" placeholder="Nombre o título de la lista (ej. Compras del Mes)" />
+      </div>
+
+      <div class="row-between">
+        <span class="label-bold">Selecciona los productos:</span>
+        <button id="btnirproductos" class="btn-link-orange">+ Nuevo Producto</button>
+      </div>
+
+      <div id="contenedorCheckboxes" class="scroll-list"></div>
+
+      <div class="bottom-tight-btns">
+        <button id="btncrearlista" class="btn btn-orange">Guardar Lista</button>
+        <button class="btn btn-outline btn-back-menu">Volver al Menú</button>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ACCEDER A LISTAS ==================== -->
+    <section id="view-acceder-listas" class="view view-flex">
+      <div class="screen-header">
+        <div class="icon-badge-sm">
+          <svg viewBox="0 0 24 24" class="cart-svg"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </div>
+        <div>
+          <h2 class="screen-title">Mis Listas de Compras</h2>
+          <p class="screen-subtitle">Selecciona una tarjeta para comenzar</p>
+        </div>
+      </div>
+
+      <div id="contenedorTarjetasListas" class="scroll-list"></div>
+
+      <button class="btn btn-outline btn-back-menu">Volver al Menú</button>
+    </section>
+
+    <!-- ==================== 7. COMPRAR LISTA (SUPERMERCADO) ==================== -->
+    <section id="view-comprar" class="view view-flex">
+      <div class="compra-header">
+        <div class="compra-header-text">
+          <h2 id="tvTituloCompra" class="screen-title">Lista de Compras</h2>
+          <p id="tvFechaHoraCompra" class="screen-subtitle bold">Uso: --/--/---- --:--</p>
+        </div>
+        <button id="btnAlternarTodo" class="btn-chip-toggle">▲ Contraer todo</button>
+      </div>
+
+      <div class="summary-bar">
+        <span id="tvProgresoCarrito">En carrito: 0 / 0</span>
+        <span id="tvTotalCarrito" class="summary-total">Total: $0</span>
+      </div>
+
+      <div id="contenedorCategoriasCompra" class="scroll-list"></div>
+
+      <div class="bottom-tight-btns">
+        <button id="btnfinalizar" class="btn btn-green">Finalizar Compra y Guardar Costo</button>
+        <button class="btn btn-outline btn-back-menu">Volver al Menú</button>
+      </div>
+    </section>
+
+    <!-- ==================== 8. HISTORIAL DE COMPRAS ==================== -->
+    <section id="view-historial" class="view view-flex">
+      <div class="screen-header">
+        <div class="icon-badge-sm">
+          <svg viewBox="0 0 24 24" class="cart-svg"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A.996.996 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </div>
+        <div>
+          <h2 class="screen-title">Historial de Compras</h2>
+          <p class="screen-subtitle">Compara fecha, hora y costos entre visitas</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input id="txtBuscarHistorial" type="search" placeholder="Buscar por lista, fecha, hora, total o estado..." />
+      </div>
+
+      <div id="barraResumenHistorial" class="summary-bar hidden">
+        <span id="tvCantidadVisitas">Mostrando: 0</span>
+        <span id="tvPromedioGasto" class="summary-total">Promedio: $0</span>
+      </div>
+
+      <div id="contenedorTarjetasHistorial" class="scroll-list"></div>
+
+      <button class="btn btn-outline btn-back-menu">Volver al Menú</button>
+    </section>
+
+    <!-- ==================== 9. BOLETA DE COMPRA ==================== -->
+    <section id="view-boleta" class="view view-flex">
+      <div class="scroll-list">
+        <div class="boleta-paper">
+          <div class="boleta-title">BOLETA DE COMPRA</div>
+          <div id="tvBoletaLista" class="boleta-lista">Lista</div>
+          <div id="tvBoletaNumeroFecha" class="boleta-meta">N° 00001 | --/--/---- --:--</div>
+          <div class="boleta-estado-wrap">
+            <span id="tvBoletaEstado" class="badge-green">✓ FINALIZADA</span>
+          </div>
+
+          <hr class="boleta-dashed" />
+
+          <div class="boleta-cols-head">
+            <span class="col-prod">PRODUCTO / CATEGORÍA</span>
+            <span class="col-cant">CANT.</span>
+            <span class="col-neto">NETO</span>
+          </div>
+          <div class="boleta-thin-line"></div>
+
+          <div id="contenedorLineasBoleta"></div>
+
+          <hr class="boleta-dashed" />
+
+          <div class="boleta-articulos-row">
+            <span>ARTÍCULOS COMPRADOS</span>
+            <span id="tvBoletaArticulos">0 (0 unid.)</span>
+          </div>
+
+          <div class="boleta-total-box">
+            <span>TOTAL</span>
+            <span id="tvBoletaTotalFinal">$0</span>
+          </div>
+
+          <p class="boleta-footer">Precios registrados al momento de la compra</p>
+        </div>
+      </div>
+
+      <button id="btnVolverHistorial" class="btn btn-outline">Volver al Historial</button>
+    </section>
+
+  </div>
+
+  <!-- Modal reutilizable -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title">Título</h3>
+      <p id="modal-message" class="modal-message"></p>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Toast flotante -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

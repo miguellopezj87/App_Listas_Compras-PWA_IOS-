@@ -1,0 +1,18 @@
+{
+  "name": "App Listas de Compras",
+  "short_name": "SuperCompras",
+  "description": "Organiza tus listas de supermercado, categorías, precios y boletas offline.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFEDD5",
+  "theme_color": "#FFEDD5",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
